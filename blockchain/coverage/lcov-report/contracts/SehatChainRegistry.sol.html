@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for contracts\SehatChainRegistry.sol</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="../index.html">all files</a> / <a href="index.html">contracts/</a> SehatChainRegistry.sol
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>49/49</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>70/70</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>9/9</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>67/67</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line high'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">28×</span>
+<span class="cline-any cline-yes">28×</span>
+<span class="cline-any cline-yes">27×</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">23×</span>
+<span class="cline-any cline-yes">23×</span>
+<span class="cline-any cline-yes">22×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">21×</span>
+<span class="cline-any cline-yes">21×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">21×</span>
+<span class="cline-any cline-yes">21×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18×</span>
+<span class="cline-any cline-yes">18×</span>
+<span class="cline-any cline-yes">18×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7×</span>
+<span class="cline-any cline-yes">7×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">21×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">16×</span>
+<span class="cline-any cline-yes">16×</span>
+<span class="cline-any cline-yes">16×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">15×</span>
+<span class="cline-any cline-yes">15×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">11×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">15×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9×</span>
+<span class="cline-any cline-yes">9×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// SPDX-License-Identifier: MIT
+pragma solidity 0.8.24;
+&nbsp;
+import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import {
+    ISehatChainRegistry,
+    STATUS_NONE,
+    STATUS_SUBMITTED,
+    STATUS_UNDER_REVIEW,
+    STATUS_APPROVED,
+    STATUS_REJECTED,
+    STATUS_ESCALATED
+} from "./ISehatChainRegistry.sol";
+&nbsp;
+/**
+ * @title SehatChainRegistry
+ * @notice Tamper-evident registry for Khyber Pakhtunkhwa Sehat Card health-insurance claims.
+ * @dev Implements ISehatChainRegistry with OpenZeppelin AccessControl.
+ * Enforces strict zero-PII storage, package rate ceilings, and role-gated FSM transitions.
+ * No payable functions and no external calls.
+ */
+contract SehatChainRegistry is AccessControl, ISehatChainRegistry {
+    /// @notice Role assigned to registered hospital signing wallets.
+    bytes32 public constant HOSPITAL_ROLE = keccak256("HOSPITAL_ROLE");
+&nbsp;
+    /// @notice Role assigned to the backend AI scoring agent relayer.
+    bytes32 public constant AGENT_ROLE = keccak256("AGENT_ROLE");
+&nbsp;
+    /// @notice Role assigned to the backend citizen-response relayer.
+    bytes32 public constant RELAYER_ROLE = keccak256("RELAYER_ROLE");
+&nbsp;
+    /// @notice Role assigned to certified human auditors.
+    bytes32 public constant AUDITOR_ROLE = keccak256("AUDITOR_ROLE");
+&nbsp;
+    /// @dev Mapping from claimId (UUIDv4 as bytes32) to packed Claim struct.
+    mapping(bytes32 =&gt; Claim) private _claims;
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    mapping(uint16 =&gt; uint256) public override packageRate;
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    mapping(address =&gt; bytes32) public override hospitalIdOf;
+&nbsp;
+    /**
+     * @notice Initializes the registry and grants DEFAULT_ADMIN_ROLE to `admin`.
+     * @param admin Address receiving DEFAULT_ADMIN_ROLE.
+     */
+    constructor(address admin) {
+        if (admin == address(0)) revert ZeroValue();
+        _grantRole(DEFAULT_ADMIN_ROLE, admin);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function registerHospital(
+        address wallet,
+        bytes32 hospitalId
+    ) external override onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (wallet == address(0) || hospitalId == bytes32(0)) revert ZeroValue();
+        hospitalIdOf[wallet] = hospitalId;
+        _grantRole(HOSPITAL_ROLE, wallet);
+        emit HospitalRegistered(wallet, hospitalId);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function setPackageRate(
+        uint16 code,
+        uint256 ratePkr
+    ) external override onlyRole(DEFAULT_ADMIN_ROLE) {
+        if (code == 0 || ratePkr == 0) revert ZeroValue();
+        packageRate[code] = ratePkr;
+        emit PackageRateSet(code, ratePkr);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function registerClaim(
+        bytes32 claimId,
+        uint16 packageCode,
+        uint256 amountPkr,
+        bytes32 fingerprint
+    ) external override onlyRole(HOSPITAL_ROLE) {
+        bytes32 hospId = hospitalIdOf[msg.sender];
+        if (hospId == bytes32(0)) revert HospitalNotRegistered(msg.sender);
+        if (claimId == bytes32(0) || fingerprint == bytes32(0) || amountPkr == 0) {
+            revert ZeroValue();
+        }
+        if (_claims[claimId].status != STATUS_NONE) revert ClaimExists(claimId);
+&nbsp;
+        uint256 maxRate = packageRate[packageCode];
+        if (maxRate == 0) revert UnknownPackage(packageCode);
+        if (amountPkr &gt; maxRate) revert AmountAboveRate(amountPkr, maxRate);
+&nbsp;
+        uint64 nowTs = uint64(block.timestamp);
+        _claims[claimId] = Claim({
+            hospital: msg.sender,
+            packageCode: packageCode,
+            registeredAt: nowTs,
+            amountPkr: amountPkr,
+            fingerprint: fingerprint,
+            analysisHash: bytes32(0),
+            status: STATUS_SUBMITTED,
+            riskScore: 0,
+            patientConfirmed: int8(-1),
+            updatedAt: nowTs
+        });
+&nbsp;
+        emit ClaimRegistered(claimId, hospId, packageCode, amountPkr, fingerprint);
+        emit StatusChanged(claimId, STATUS_NONE, STATUS_SUBMITTED);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function recordAnalysis(
+        bytes32 claimId,
+        uint8 riskScore,
+        bytes32 analysisHash
+    ) external override onlyRole(AGENT_ROLE) {
+        if (analysisHash == bytes32(0) || riskScore &gt; 100) revert ZeroValue();
+&nbsp;
+        Claim storage c = _claims[claimId];
+        uint8 current = c.status;
+        if (current == STATUS_NONE) revert ClaimNotFound(claimId);
+&nbsp;
+        uint8 target = riskScore &gt;= 80 ? STATUS_ESCALATED : STATUS_UNDER_REVIEW;
+        if (current != STATUS_SUBMITTED) revert InvalidTransition(current, target);
+&nbsp;
+        c.riskScore = riskScore;
+        c.analysisHash = analysisHash;
+        c.status = target;
+        c.updatedAt = uint64(block.timestamp);
+&nbsp;
+        emit AnalysisRecorded(claimId, riskScore, analysisHash);
+        emit StatusChanged(claimId, STATUS_SUBMITTED, target);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function recordPatientResponse(
+        bytes32 claimId,
+        bool confirmed
+    ) external override onlyRole(RELAYER_ROLE) {
+        Claim storage c = _claims[claimId];
+        uint8 current = c.status;
+        if (current == STATUS_NONE) revert ClaimNotFound(claimId);
+&nbsp;
+        uint8 target = confirmed ? current : STATUS_ESCALATED;
+        if (
+            current != STATUS_SUBMITTED &amp;&amp;
+            current != STATUS_UNDER_REVIEW &amp;&amp;
+            current != STATUS_ESCALATED
+        ) {
+            revert InvalidTransition(current, target);
+        }
+        if (c.patientConfirmed != int8(-1)) {
+            revert InvalidTransition(current, current);
+        }
+&nbsp;
+        c.patientConfirmed = confirmed ? int8(1) : int8(0);
+        c.updatedAt = uint64(block.timestamp);
+&nbsp;
+        emit PatientResponded(claimId, confirmed);
+&nbsp;
+        if (!confirmed &amp;&amp; current != STATUS_ESCALATED) {
+            c.status = STATUS_ESCALATED;
+            emit StatusChanged(claimId, current, STATUS_ESCALATED);
+        }
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function recordDecision(
+        bytes32 claimId,
+        uint8 decision,
+        bytes32 reasonHash
+    ) external override onlyRole(AUDITOR_ROLE) {
+        if (
+            decision != STATUS_APPROVED &amp;&amp;
+            decision != STATUS_REJECTED &amp;&amp;
+            decision != STATUS_ESCALATED
+        ) {
+            revert InvalidDecision(decision);
+        }
+        if (reasonHash == bytes32(0)) revert ZeroValue();
+&nbsp;
+        Claim storage c = _claims[claimId];
+        uint8 current = c.status;
+        if (current == STATUS_NONE) revert ClaimNotFound(claimId);
+&nbsp;
+        bool allowed = false;
+        if (decision == STATUS_ESCALATED) {
+            allowed = (current == STATUS_SUBMITTED || current == STATUS_UNDER_REVIEW);
+        } else {
+            // APPROVED (3) or REJECTED (4) allowed only from UNDER_REVIEW (2) or ESCALATED (5)
+            allowed = (current == STATUS_UNDER_REVIEW || current == STATUS_ESCALATED);
+        }
+&nbsp;
+        if (!allowed) revert InvalidTransition(current, decision);
+&nbsp;
+        c.status = decision;
+        c.updatedAt = uint64(block.timestamp);
+&nbsp;
+        emit DecisionRecorded(claimId, decision, reasonHash);
+        emit StatusChanged(claimId, current, decision);
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function verifyClaim(
+        bytes32 claimId,
+        bytes32 fingerprint
+    ) external view override returns (bool) {
+        Claim storage c = _claims[claimId];
+        return c.status != STATUS_NONE &amp;&amp; c.fingerprint == fingerprint;
+    }
+&nbsp;
+    /// @inheritdoc ISehatChainRegistry
+    function getClaim(bytes32 claimId) external view override returns (Claim memory) {
+        Claim storage c = _claims[claimId];
+        if (c.status == STATUS_NONE) revert ClaimNotFound(claimId);
+        return c;
+    }
+}
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="http://istanbul-js.org/" target="_blank">istanbul</a> at Wed Nov 25 2026 01:56:00 GMT-0800 (Pacific Standard Time)
+</div>
+</div>
+<script src="../prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="../sorter.js"></script>
+</body>
+</html>

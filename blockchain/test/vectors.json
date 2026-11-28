@@ -1,0 +1,66 @@
+{
+  "uuid_vectors": [
+    {
+      "uuid": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "bytes32": "0x00000000000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "uuid": "11111111-1111-1111-1111-111111111111",
+      "bytes32": "0x0000000000000000000000000000000011111111111111111111111111111111"
+    },
+    {
+      "uuid": "7d953a94-4d87-43f1-b956-6f17e38e64c2",
+      "bytes32": "0x000000000000000000000000000000007d953a944d8743f1b9566f17e38e64c2"
+    }
+  ],
+  "fingerprint_vectors": [
+    {
+      "payload": {
+        "claim_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "hospital_id": "11111111-1111-1111-1111-111111111111",
+        "patient_ref": "1111111111111111111111111111111111111111111111111111111111111111",
+        "family_ref": "2222222222222222222222222222222222222222222222222222222222222222",
+        "package_code": 101,
+        "diagnosis_code": "K35",
+        "admit_date": "2026-11-20",
+        "discharge_date": "2026-11-23",
+        "claim_amount_pkr": 48000,
+        "document_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "canonical_json": "{\"admit_date\":\"2026-11-20\",\"claim_amount_pkr\":48000,\"claim_id\":\"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\",\"diagnosis_code\":\"K35\",\"discharge_date\":\"2026-11-23\",\"document_hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"family_ref\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"hospital_id\":\"11111111-1111-1111-1111-111111111111\",\"package_code\":101,\"patient_ref\":\"1111111111111111111111111111111111111111111111111111111111111111\"}",
+      "fingerprint": "0x2c0bed765c96a6fced872daedad5aafc15aec58c69dca6254dd73b0e90d5871f"
+    },
+    {
+      "payload": {
+        "claim_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "hospital_id": "22222222-2222-2222-2222-222222222222",
+        "patient_ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "family_ref": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "package_code": 103,
+        "diagnosis_code": "O82",
+        "admit_date": "2026-11-21",
+        "discharge_date": "2026-11-24",
+        "claim_amount_pkr": 55000,
+        "document_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "canonical_json": "{\"admit_date\":\"2026-11-21\",\"claim_amount_pkr\":55000,\"claim_id\":\"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\",\"diagnosis_code\":\"O82\",\"discharge_date\":\"2026-11-24\",\"document_hash\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"family_ref\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"hospital_id\":\"22222222-2222-2222-2222-222222222222\",\"package_code\":103,\"patient_ref\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "fingerprint": "0x8fc297cd2e305e4dfed03134fb040a17f84c1145bca6f89a8d32b9693e19d638"
+    },
+    {
+      "payload": {
+        "claim_id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "hospital_id": "33333333-3333-3333-3333-333333333333",
+        "patient_ref": "9999999999999999999999999999999999999999999999999999999999999999",
+        "family_ref": "8888888888888888888888888888888888888888888888888888888888888888",
+        "package_code": 106,
+        "diagnosis_code": "I21",
+        "admit_date": "2026-11-15",
+        "discharge_date": "2026-11-18",
+        "claim_amount_pkr": 340000,
+        "document_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "canonical_json": "{\"admit_date\":\"2026-11-15\",\"claim_amount_pkr\":340000,\"claim_id\":\"cccccccc-cccc-cccc-cccc-cccccccccccc\",\"diagnosis_code\":\"I21\",\"discharge_date\":\"2026-11-18\",\"document_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"family_ref\":\"8888888888888888888888888888888888888888888888888888888888888888\",\"hospital_id\":\"33333333-3333-3333-3333-333333333333\",\"package_code\":106,\"patient_ref\":\"9999999999999999999999999999999999999999999999999999999999999999\"}",
+      "fingerprint": "0x5dedbb1888a17fac233671690c8ccffed0c93db021c404eb8bc14b44a5da9a92"
+    }
+  ]
+}

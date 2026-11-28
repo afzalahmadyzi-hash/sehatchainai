@@ -1,0 +1,29 @@
+{
+  "name": "sehatchain-blockchain",
+  "version": "1.0.0",
+  "description": "SehatChain AI Smart Contracts for Avalanche",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:fuji": "hardhat run scripts/deploy.ts --network fuji",
+    "check:local": "hardhat run scripts/check.ts --network localhost",
+    "check:fuji": "hardhat run scripts/check.ts --network fuji",
+    "demo:local": "hardhat run scripts/demo.ts --network localhost",
+    "demo:fuji": "hardhat run scripts/demo.ts --network fuji",
+    "smoke": "hardhat run scripts/smoke.ts --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

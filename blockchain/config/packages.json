@@ -1,0 +1,17 @@
+[
+  { "code": 101, "name": "Appendectomy", "icd": "K35", "ratePkr": 60000 },
+  { "code": 102, "name": "Cholecystectomy", "icd": "K80", "ratePkr": 80000 },
+  { "code": 103, "name": "C-section", "icd": "O82", "ratePkr": 55000 },
+  { "code": 104, "name": "Normal delivery", "icd": "O80", "ratePkr": 30000 },
+  { "code": 105, "name": "Cataract", "icd": "H25", "ratePkr": 35000 },
+  { "code": 106, "name": "Angioplasty", "icd": "I21", "ratePkr": 350000 },
+  { "code": 107, "name": "Hernia repair", "icd": "K40", "ratePkr": 50000 },
+  { "code": 108, "name": "Tonsillectomy", "icd": "J35", "ratePkr": 35000 },
+  { "code": 109, "name": "Knee replacement", "icd": "M17", "ratePkr": 250000 },
+  { "code": 110, "name": "Dialysis", "icd": "N18", "ratePkr": 15000 },
+  { "code": 111, "name": "Fracture fixation", "icd": "S72", "ratePkr": 75000 },
+  { "code": 112, "name": "Hysterectomy", "icd": "N85", "ratePkr": 70000 },
+  { "code": 113, "name": "Kidney stone PCNL", "icd": "N20", "ratePkr": 85000 },
+  { "code": 114, "name": "Pneumonia", "icd": "J18", "ratePkr": 40000 },
+  { "code": 115, "name": "Dengue", "icd": "A90", "ratePkr": 35000 }
+]

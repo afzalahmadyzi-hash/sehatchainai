@@ -1,0 +1,22 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "name": "Khyber Teaching Hospital (KTH)",
+    "wallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+    "id": "22222222-2222-2222-2222-222222222222",
+    "name": "Lady Reading Hospital (LRH)",
+    "wallet": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  },
+  {
+    "id": "33333333-3333-3333-3333-333333333333",
+    "name": "Hayatabad Medical Complex (HMC)",
+    "wallet": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  {
+    "id": "44444444-4444-4444-4444-444444444444",
+    "name": "Peshawar Institute of Cardiology (PIC)",
+    "wallet": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  }
+]

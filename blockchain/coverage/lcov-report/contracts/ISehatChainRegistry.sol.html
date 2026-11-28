@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for contracts\ISehatChainRegistry.sol</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="../index.html">all files</a> / <a href="index.html">contracts/</a> ISehatChainRegistry.sol
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>0/0</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>0/0</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>0/0</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>0/0</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line high'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// SPDX-License-Identifier: MIT
+pragma solidity 0.8.24;
+&nbsp;
+// =========================================================================
+// STATUS CONSTANTS (File-Level)
+// =========================================================================
+&nbsp;
+/// @dev Status 0: Uninitialized claim record
+uint8 constant STATUS_NONE = 0;
+&nbsp;
+/// @dev Status 1: Claim registered on-chain by authorized hospital
+uint8 constant STATUS_SUBMITTED = 1;
+&nbsp;
+/// @dev Status 2: AI analysis complete with low/medium risk (riskScore &lt; 80); queued for routine review
+uint8 constant STATUS_UNDER_REVIEW = 2;
+&nbsp;
+/// @dev Status 3: Reimbursement approved by certified human auditor (Terminal state)
+uint8 constant STATUS_APPROVED = 3;
+&nbsp;
+/// @dev Status 4: Claim rejected by certified human auditor (Terminal state)
+uint8 constant STATUS_REJECTED = 4;
+&nbsp;
+/// @dev Status 5: Flagged for mandatory senior investigation (AI score &gt;= 80, patient dispute, or auditor flag)
+uint8 constant STATUS_ESCALATED = 5;
+&nbsp;
+/**
+ * @title ISehatChainRegistry
+ * @notice Formal interface specification for the SehatChain AI claims registry on Avalanche.
+ * @dev Enforces role-based state transitions, package ceiling rate validation, and zero-PII data privacy.
+ * Built for Team1 - Avalanche Basecamp Hackathon (GIKI, 27–28 Nov 2026).
+ */
+interface ISehatChainRegistry {
+    // =========================================================================
+    // DATA STRUCTS
+    // =========================================================================
+&nbsp;
+    /**
+     * @notice Storage-packed claim record (occupies exactly 5 EVM storage slots / 160 bytes).
+     * @param hospital Submitting hospital wallet address (Slot 0: 20 bytes)
+     * @param packageCode Sehat Card package code 101–115 (Slot 0: 2 bytes)
+     * @param registeredAt Unix timestamp of initial submission (Slot 0: 8 bytes)
+     * @param amountPkr Claim reimbursement requested in PKR (Slot 1: 32 bytes)
+     * @param fingerprint SHA-256 hash of canonical claim JSON metadata (Slot 2: 32 bytes)
+     * @param analysisHash SHA-256 hash of off-chain AI analysis output (Slot 3: 32 bytes)
+     * @param status Current lifecycle status enum 0–5 (Slot 4: 1 byte)
+     * @param riskScore AI fraud assessment score 0–100 (Slot 4: 1 byte)
+     * @param patientConfirmed Patient verification response (-1: None, 0: Disputed, 1: Confirmed) (Slot 4: 1 byte)
+     * @param updatedAt Unix timestamp of latest state transition (Slot 4: 8 bytes)
+     */
+    struct Claim {
+        address hospital;
+        uint16 packageCode;
+        uint64 registeredAt;
+        uint256 amountPkr;
+        bytes32 fingerprint;
+        bytes32 analysisHash;
+        uint8 status;
+        uint8 riskScore;
+        int8 patientConfirmed;
+        uint64 updatedAt;
+    }
+&nbsp;
+    // =========================================================================
+    // CUSTOM ERRORS
+    // =========================================================================
+&nbsp;
+    /// @notice Thrown when attempting to register a claimId that already exists.
+    error ClaimExists(bytes32 claimId);
+&nbsp;
+    /// @notice Thrown when attempting to access or modify a non-existent claim.
+    error ClaimNotFound(bytes32 claimId);
+&nbsp;
+    /// @notice Thrown when a zero address, zero bytes32, or zero amount is provided where prohibited.
+    error ZeroValue();
+&nbsp;
+    /// @notice Thrown when a package code has not been registered or has a rate of zero.
+    error UnknownPackage(uint16 packageCode);
+&nbsp;
+    /// @notice Thrown when the billed amount exceeds the registered package ceiling rate.
+    error AmountAboveRate(uint256 amountPkr, uint256 maxRatePkr);
+&nbsp;
+    /// @notice Thrown when an illegal state transition is attempted on a claim.
+    error InvalidTransition(uint8 currentStatus, uint8 targetStatus);
+&nbsp;
+    /// @notice Thrown when an auditor submits an invalid decision code (must be 3, 4, or 5).
+    error InvalidDecision(uint8 decision);
+&nbsp;
+    /// @notice Thrown when a caller without a registered hospitalId attempts hospital actions.
+    error HospitalNotRegistered(address caller);
+&nbsp;
+    // =========================================================================
+    // EVENTS
+    // =========================================================================
+&nbsp;
+    /**
+     * @notice Emitted when a hospital wallet is mapped to a hospitalId.
+     * @param wallet The hospital signing wallet address.
+     * @param hospitalId The bytes32 identifier of the hospital entity.
+     */
+    event HospitalRegistered(address indexed wallet, bytes32 indexed hospitalId);
+&nbsp;
+    /**
+     * @notice Emitted when a ceiling reimbursement rate is set for a package code.
+     * @param packageCode The package code (101–115).
+     * @param ratePkr The maximum allowable reimbursement amount in whole PKR.
+     */
+    event PackageRateSet(uint16 indexed packageCode, uint256 ratePkr);
+&nbsp;
+    /**
+     * @notice Emitted when a new claim is registered on-chain.
+     * @param claimId The unique bytes32 identifier of the claim.
+     * @param hospitalId The unique bytes32 identifier of the hospital.
+     * @param packageCode The procedure package code (101–115).
+     * @param amountPkr The requested reimbursement amount in PKR.
+     * @param fingerprint The canonical SHA-256 hash of the claim record.
+     */
+    event ClaimRegistered(
+        bytes32 indexed claimId,
+        bytes32 indexed hospitalId,
+        uint16 packageCode,
+        uint256 amountPkr,
+        bytes32 fingerprint
+    );
+&nbsp;
+    /**
+     * @notice Emitted when AI risk scoring and analysis digest are recorded.
+     * @param claimId The claim identifier.
+     * @param riskScore The risk score integer (0–100).
+     * @param analysisHash The SHA-256 hash of the canonical AI analysis payload.
+     */
+    event AnalysisRecorded(bytes32 indexed claimId, uint8 riskScore, bytes32 analysisHash);
+&nbsp;
+    /**
+     * @notice Emitted when patient verification response is relayed.
+     * @param claimId The claim identifier.
+     * @param confirmed True if patient confirmed treatment; false if disputed.
+     */
+    event PatientResponded(bytes32 indexed claimId, bool confirmed);
+&nbsp;
+    /**
+     * @notice Emitted when a human auditor records a verdict or manual escalation.
+     * @param claimId The claim identifier.
+     * @param decision The decision code (3 = APPROVED, 4 = REJECTED, 5 = ESCALATED).
+     * @param reasonHash The SHA-256 hash of claim_id|decision|reason_text.
+     */
+    event DecisionRecorded(bytes32 indexed claimId, uint8 decision, bytes32 reasonHash);
+&nbsp;
+    /**
+     * @notice Emitted whenever a claim transitions from one status to another.
+     * @param claimId The claim identifier.
+     * @param fromStatus The previous status code.
+     * @param toStatus The new status code.
+     */
+    event StatusChanged(bytes32 indexed claimId, uint8 fromStatus, uint8 toStatus);
+&nbsp;
+    // =========================================================================
+    // EXTERNAL FUNCTIONS
+    // =========================================================================
+&nbsp;
+    /**
+     * @notice Registers a hospital wallet and maps it to a unique hospitalId.
+     * @dev Only callable by DEFAULT_ADMIN_ROLE.
+     * @param wallet The hospital signing address.
+     * @param hospitalId The UUIDv4 identifier of the hospital formatted as bytes32.
+     */
+    function registerHospital(address wallet, bytes32 hospitalId) external;
+&nbsp;
+    /**
+     * @notice Sets or updates the ceiling reimbursement rate in PKR for a package code.
+     * @dev Only callable by DEFAULT_ADMIN_ROLE.
+     * @param code The package code (e.g. 101 to 115).
+     * @param ratePkr The maximum allowable reimbursement rate in PKR.
+     */
+    function setPackageRate(uint16 code, uint256 ratePkr) external;
+&nbsp;
+    /**
+     * @notice Registers a new claim on-chain with SUBMITTED status.
+     * @dev Only callable by HOSPITAL_ROLE.
+     * Reverts on duplicate, zero id/fingerprint, unknown package, or amount &gt; rate.
+     * @param claimId The unique claim identifier (UUIDv4 as bytes32).
+     * @param packageCode The procedure package code.
+     * @param amountPkr The billed reimbursement amount in PKR.
+     * @param fingerprint The canonical SHA-256 fingerprint of the off-chain record.
+     */
+    function registerClaim(
+        bytes32 claimId,
+        uint16 packageCode,
+        uint256 amountPkr,
+        bytes32 fingerprint
+    ) external;
+&nbsp;
+    /**
+     * @notice Records AI risk score and analysis digest.
+     * @dev Only callable by AGENT_ROLE. Claim must be in SUBMITTED status.
+     * Transitions claim to UNDER_REVIEW (score &lt; 80) or ESCALATED (score &gt;= 80).
+     * @param claimId The claim identifier.
+     * @param riskScore The fraud score from 0 to 100.
+     * @param analysisHash The SHA-256 digest of the AI analysis report.
+     */
+    function recordAnalysis(
+        bytes32 claimId,
+        uint8 riskScore,
+        bytes32 analysisHash
+    ) external;
+&nbsp;
+    /**
+     * @notice Records patient verification response via backend relayer.
+     * @dev Only callable by RELAYER_ROLE. If confirmed is false, triggers escalation.
+     * @param claimId The claim identifier.
+     * @param confirmed True if patient confirms admission/treatment, false if disputed.
+     */
+    function recordPatientResponse(bytes32 claimId, bool confirmed) external;
+&nbsp;
+    /**
+     * @notice Records certified human auditor decision.
+     * @dev Only callable by AUDITOR_ROLE. Decisions: 3 (APPROVED), 4 (REJECTED), 5 (ESCALATED).
+     * @param claimId The claim identifier.
+     * @param decision The target decision status.
+     * @param reasonHash The SHA-256 hash of claim_id|decision|reason_text.
+     */
+    function recordDecision(
+        bytes32 claimId,
+        uint8 decision,
+        bytes32 reasonHash
+    ) external;
+&nbsp;
+    /**
+     * @notice Verifies whether a given claim fingerprint matches on-chain state.
+     * @param claimId The claim identifier.
+     * @param fingerprint The SHA-256 hash to verify.
+     * @return True if claim exists and fingerprint matches exactly, false otherwise.
+     */
+    function verifyClaim(bytes32 claimId, bytes32 fingerprint) external view returns (bool);
+&nbsp;
+    /**
+     * @notice Retrieves the full on-chain Claim record.
+     * @param claimId The claim identifier.
+     * @return The Claim struct stored in contract state.
+     */
+    function getClaim(bytes32 claimId) external view returns (Claim memory);
+&nbsp;
+    /**
+     * @notice Returns the ceiling reimbursement rate in PKR for a package code.
+     * @param code The package code.
+     * @return The rate in PKR.
+     */
+    function packageRate(uint16 code) external view returns (uint256);
+&nbsp;
+    /**
+     * @notice Returns the registered hospitalId for a given hospital wallet address.
+     * @param wallet The hospital wallet address.
+     * @return The bytes32 hospitalId.
+     */
+    function hospitalIdOf(address wallet) external view returns (bytes32);
+}
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="http://istanbul-js.org/" target="_blank">istanbul</a> at Wed Nov 25 2026 01:56:00 GMT-0800 (Pacific Standard Time)
+</div>
+</div>
+<script src="../prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="../sorter.js"></script>
+</body>
+</html>

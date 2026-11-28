@@ -1,0 +1,856 @@
+openapi: 3.1.0
+info:
+  title: SehatChain AI API
+  description: Tamper-Evident Health Insurance Claims & AI Forensic Auditing on Avalanche C-Chain
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Local Development / Demo Server
+paths:
+  /auth/login:
+    post:
+      summary: User authentication
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponseEnvelope'
+        '401':
+          $ref: '#/components/responses/401Error'
+
+  /auth/me:
+    get:
+      summary: Get current authenticated user profile
+      operationId: getMe
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseEnvelope'
+        '401':
+          $ref: '#/components/responses/401Error'
+
+  /hospitals:
+    get:
+      summary: List registered hospitals
+      operationId: listHospitals
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: List of hospitals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HospitalListEnvelope'
+    post:
+      summary: Enroll a new hospital
+      operationId: createHospital
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HospitalCreateRequest'
+      responses:
+        '201':
+          description: Hospital registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HospitalResponseEnvelope'
+        '400':
+          $ref: '#/components/responses/400Error'
+        '403':
+          $ref: '#/components/responses/403Error'
+
+  /packages:
+    get:
+      summary: List standard Sehat Card package bundles (101-115)
+      operationId: listPackages
+      responses:
+        '200':
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PackageListEnvelope'
+
+  /claims:
+    get:
+      summary: List claims (scoped by role)
+      operationId: listClaims
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: status
+          in: query
+          schema:
+            type: integer
+        - name: risk_level
+          in: query
+          schema:
+            type: string
+            enum: [LOW, MEDIUM, HIGH, CRITICAL]
+        - name: hospital_id
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of claims
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimListEnvelope'
+    post:
+      summary: Register a new claim on Avalanche
+      operationId: createClaim
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimCreateRequest'
+      responses:
+        '201':
+          description: Claim registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimResponseEnvelope'
+        '400':
+          $ref: '#/components/responses/400Error'
+
+  /claims/{id}:
+    get:
+      summary: Retrieve claim details by UUID or reference
+      operationId: getClaim
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Claim details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimResponseEnvelope'
+        '404':
+          $ref: '#/components/responses/404Error'
+
+  /claims/{id}/analyze:
+    post:
+      summary: Trigger automated AI forensic risk assessment
+      operationId: analyzeClaim
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: AI analysis result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResponseEnvelope'
+
+  /claims/{id}/analysis:
+    get:
+      summary: Fetch latest AI analysis record
+      operationId: getClaimAnalysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Stored AI analysis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResponseEnvelope'
+        '404':
+          $ref: '#/components/responses/404Error'
+
+  /claims/{id}/decisions:
+    post:
+      summary: Record human auditor final decision on-chain
+      operationId: recordDecision
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionCreateRequest'
+      responses:
+        '200':
+          description: Decision recorded on Avalanche
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionResponseEnvelope'
+        '400':
+          $ref: '#/components/responses/400Error'
+        '403':
+          $ref: '#/components/responses/403Error'
+
+  /claims/{id}/verify:
+    post:
+      summary: Audit claim cryptographic fingerprint against Avalanche contract
+      operationId: verifyClaim
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyClaimRequest'
+      responses:
+        '200':
+          description: Verification verdict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyResponseEnvelope'
+
+  /claims/{id}/blockchain:
+    get:
+      summary: Retrieve on-chain transaction history
+      operationId: getClaimBlockchainInfo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Blockchain logs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockchainInfoResponseEnvelope'
+
+  /patient/verify:
+    post:
+      summary: Citizen lookup by CNIC
+      operationId: patientVerifyCnic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientVerifyRequest'
+      responses:
+        '200':
+          description: Citizen claim records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PatientClaimListEnvelope'
+
+  /patient/respond:
+    post:
+      summary: Record citizen confirmation or dispute via relayer
+      operationId: recordPatientResponse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientRespondRequest'
+      responses:
+        '200':
+          description: Citizen response broadcasted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponseEnvelope'
+
+  /patient/complaints:
+    post:
+      summary: Lodge citizen structured complaint
+      operationId: submitPatientComplaint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientComplaintRequest'
+      responses:
+        '201':
+          description: Complaint lodged and claim escalated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponseEnvelope'
+
+  /dashboard/summary:
+    get:
+      summary: Macro system dashboard summary
+      operationId: getDashboardSummary
+      responses:
+        '200':
+          description: Macro statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummaryEnvelope'
+
+  /health:
+    get:
+      summary: System health check
+      operationId: getHealth
+      responses:
+        '200':
+          description: System diagnostic status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponseEnvelope'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    400Error:
+      description: Bad Request / Validation / Revert
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    401Error:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    403Error:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    404Error:
+      description: Resource Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+
+  schemas:
+    ErrorDetail:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    TokenResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [access_token, token_type, role, email]
+          properties:
+            access_token:
+              type: string
+            token_type:
+              type: string
+              example: bearer
+            role:
+              type: string
+              enum: [ADMIN, HOSPITAL, AUDITOR]
+            hospital_id:
+              type: string
+              nullable: true
+            email:
+              type: string
+
+    UserResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+            email:
+              type: string
+            role:
+              type: string
+            hospital_id:
+              type: string
+              nullable: true
+            is_active:
+              type: boolean
+
+    HospitalCreateRequest:
+      type: object
+      required: [name, wallet_address]
+      properties:
+        name:
+          type: string
+        wallet_address:
+          type: string
+          pattern: '^0x[a-fA-F0-9]{40}$'
+
+    HospitalResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            wallet_address:
+              type: string
+            registration_status:
+              type: string
+            created_at:
+              type: string
+
+    HospitalListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+        meta:
+          type: object
+
+    PackageListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: integer
+              name:
+                type: string
+              icd_code:
+                type: string
+              rate_pkr:
+                type: integer
+              description:
+                type: string
+                nullable: true
+
+    ClaimCreateRequest:
+      type: object
+      required:
+        - cnic_digits
+        - family_digits
+        - package_code
+        - diagnosis_code
+        - admit_date
+        - discharge_date
+        - claim_amount_pkr
+        - document_hash
+      properties:
+        cnic_digits:
+          type: string
+          minLength: 13
+          maxLength: 15
+        family_digits:
+          type: string
+          minLength: 13
+          maxLength: 15
+        package_code:
+          type: integer
+          minimum: 101
+          maximum: 115
+        diagnosis_code:
+          type: string
+        procedure_details:
+          type: string
+          nullable: true
+        admit_date:
+          type: string
+          format: date
+        discharge_date:
+          type: string
+          format: date
+        claim_amount_pkr:
+          type: integer
+          minimum: 1
+        document_hash:
+          type: string
+          minLength: 64
+          maxLength: 64
+
+    ClaimResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            claim_id:
+              type: string
+            claim_ref:
+              type: string
+            hospital_id:
+              type: string
+            patient_ref:
+              type: string
+            family_ref:
+              type: string
+            package_code:
+              type: integer
+            diagnosis_code:
+              type: string
+            procedure_details:
+              type: string
+              nullable: true
+            admit_date:
+              type: string
+            discharge_date:
+              type: string
+            claim_amount_pkr:
+              type: integer
+            document_hash:
+              type: string
+            status:
+              type: integer
+              enum: [0, 1, 2, 3, 4, 5]
+            risk_score:
+              type: integer
+            risk_level:
+              type: string
+              enum: [LOW, MEDIUM, HIGH, CRITICAL]
+            fingerprint:
+              type: string
+            patient_confirmed:
+              type: boolean
+              nullable: true
+            created_at:
+              type: string
+            updated_at:
+              type: string
+
+    ClaimListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+        meta:
+          type: object
+
+    DecisionCreateRequest:
+      type: object
+      required: [decision, reason_text]
+      properties:
+        decision:
+          type: integer
+          enum: [3, 4, 5]
+        reason_text:
+          type: string
+          minLength: 20
+
+    DecisionResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            claim_id:
+              type: string
+            decision:
+              type: integer
+            reason_hash:
+              type: string
+            tx_hash:
+              type: string
+              nullable: true
+            blockchain_status:
+              type: string
+
+    VerifyClaimRequest:
+      type: object
+      properties:
+        fingerprint:
+          type: string
+          nullable: true
+
+    VerifyResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            claim_id:
+              type: string
+            on_chain:
+              type: boolean
+            status:
+              type: integer
+            fingerprint_match:
+              type: boolean
+            stored_fingerprint:
+              type: string
+            computed_fingerprint:
+              type: string
+
+    AnalysisResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            claim_id:
+              type: string
+            version:
+              type: integer
+            risk_score:
+              type: integer
+            risk_level:
+              type: string
+            flags:
+              type: array
+              items:
+                type: object
+            breakdown:
+              type: object
+            patient_summary:
+              type: string
+              nullable: true
+            auditor_summary:
+              type: string
+              nullable: true
+            analysis_hash:
+              type: string
+            created_at:
+              type: string
+
+    BlockchainInfoResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            claim_id:
+              type: string
+            transactions:
+              type: array
+              items:
+                type: object
+            on_chain_status:
+              type: integer
+              nullable: true
+            on_chain_risk_score:
+              type: integer
+              nullable: true
+            on_chain_fingerprint:
+              type: string
+              nullable: true
+
+    PatientVerifyRequest:
+      type: object
+      required: [cnic_digits]
+      properties:
+        cnic_digits:
+          type: string
+          minLength: 13
+          maxLength: 15
+
+    PatientClaimListEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              claim_id:
+                type: string
+              claim_ref:
+                type: string
+              package_name:
+                type: string
+              admit_date:
+                type: string
+              discharge_date:
+                type: string
+              claim_amount_pkr:
+                type: integer
+              status:
+                type: integer
+              patient_confirmed:
+                type: boolean
+                nullable: true
+              plain_summary:
+                type: string
+                nullable: true
+
+    PatientRespondRequest:
+      type: object
+      required: [claim_id, confirmed]
+      properties:
+        claim_id:
+          type: string
+        confirmed:
+          type: boolean
+
+    PatientComplaintRequest:
+      type: object
+      required: [claim_id, complaint_type, details]
+      properties:
+        claim_id:
+          type: string
+        complaint_type:
+          type: string
+          enum: [GHOST_PATIENT, OVERBILLING, UNPERFORMED_PROCEDURE, OTHER]
+        details:
+          type: string
+
+    DashboardSummaryEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          properties:
+            total_claims:
+              type: integer
+            submitted_claims:
+              type: integer
+            under_review_claims:
+              type: integer
+            escalated_claims:
+              type: integer
+            approved_claims:
+              type: integer
+            rejected_claims:
+              type: integer
+            total_amount_pkr:
+              type: integer
+            approved_amount_pkr:
+              type: integer
+            critical_risk_count:
+              type: integer
+            high_risk_count:
+              type: integer
+            medium_risk_count:
+              type: integer
+            low_risk_count:
+              type: integer
+            recent_transactions:
+              type: array
+              items:
+                type: object
+
+    StandardResponseEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object

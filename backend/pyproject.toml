@@ -1,0 +1,32 @@
+[project]
+name = "sehatchain-backend"
+version = "1.0.0"
+description = "SehatChain AI FastAPI Backend, AI Forensics Engine & Avalanche Web3 Gateway"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integration: marks tests requiring a running local Hardhat node (deselect with '-m \"not integration\"')",
+    "fuji: marks smoke tests requiring live Avalanche Fuji deployment",
+]
+
+[tool.coverage.run]
+source = ["app/services", "app/ai"]
+omit = ["*/__pycache__/*", "tests/*"]
+
+[tool.coverage.report]
+show_missing = true

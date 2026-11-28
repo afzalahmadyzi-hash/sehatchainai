@@ -1,0 +1,9 @@
+[
+  "claim_count",
+  "mean_reimbursement_ratio",
+  "max_reimbursement_ratio",
+  "mean_inpatient_stay",
+  "procedure_concentration_herfindahl",
+  "unique_patient_ratio",
+  "duplicate_claim_rate"
+]

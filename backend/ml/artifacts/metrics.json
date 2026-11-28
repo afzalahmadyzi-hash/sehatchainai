@@ -1,0 +1,74 @@
+{
+  "dataset": "Kaggle Healthcare Provider Fraud Detection (rohitrox)",
+  "caveat": "Trained on US Medicare provider claims; KP Sehat Card ML scores are indicative only.",
+  "csv_row_counts": {
+    "Train-1542865627584.csv": 5410,
+    "Train_Beneficiarydata-1542865627584.csv": 138556,
+    "Train_Inpatientdata-1542865627584.csv": 40474,
+    "Train_Outpatientdata-1542865627584.csv": 517737,
+    "Test-1542969243754.csv": 1353,
+    "Test_Beneficiarydata-1542969243754.csv": 63968,
+    "Test_Inpatientdata-1542969243754.csv": 9551,
+    "Test_Outpatientdata-1542969243754.csv": 125841
+  },
+  "total_providers": 5410,
+  "train_providers": 4328,
+  "test_providers": 1082,
+  "positive_rate_train": 0.0936,
+  "positive_rate_test": 0.0933,
+  "xgboost": {
+    "roc_auc": 0.9567,
+    "pr_auc": 0.7365,
+    "precision": 0.4815,
+    "recall": 0.901,
+    "f1": 0.6276,
+    "confusion_matrix": {
+      "tn": 883,
+      "fp": 98,
+      "fn": 10,
+      "tp": 91
+    },
+    "scale_pos_weight": 9.6864,
+    "cv5_roc_auc_mean": 0.9358,
+    "cv5_roc_auc_std": 0.0066
+  },
+  "logistic_regression_baseline": {
+    "roc_auc": 0.9474,
+    "pr_auc": 0.6758,
+    "precision": 0.3729,
+    "recall": 0.8713,
+    "f1": 0.5223,
+    "confusion_matrix": {
+      "tn": 833,
+      "fp": 148,
+      "fn": 13,
+      "tp": 88
+    }
+  },
+  "trivial_all_negative_baseline": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.0933,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": {
+      "tn": 981,
+      "fp": 0,
+      "fn": 101,
+      "tp": 0
+    }
+  },
+  "isolation_forest_baseline": {
+    "roc_auc": 0.8584,
+    "pr_auc": 0.3475,
+    "precision": 0.3833,
+    "recall": 0.4554,
+    "f1": 0.4163,
+    "confusion_matrix": {
+      "tn": 907,
+      "fp": 74,
+      "fn": 55,
+      "tp": 46
+    }
+  }
+}

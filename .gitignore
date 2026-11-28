@@ -1,0 +1,22 @@
+# Python environments
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node environments
+node_modules/
+.next/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated files
+*.db
+*.sqlite3
